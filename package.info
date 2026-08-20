@@ -15,9 +15,14 @@ Description: say hello -- a worked example of a BasicForth package
 #             cloned into, which is whatever the user chose. It becomes the
 #             namespace prefix: docs install as greeting::<page>.
 #
-# Entry       the one .fs exposed in lib/. Everything else under src/ stays
-#             private to this repo and is reached from the entry file's own
-#             directory, so two packages can both have a util.fs.
+# Entry       the one .fs exposed in lib/. The intent is that anything else
+#             under src/ stays private to this repo, found beside the entry
+#             file, so two packages can both ship a util.fs.
+#             NOT IMPLEMENTED YET: `require` searches the current directory and
+#             BASICFORTH_PATH, and has no rule for "beside the file doing the
+#             requiring", so an installed multi-file package cannot find its own
+#             siblings. One file works; several do not. See the include-relative
+#             item in BasicForth's TODO.
 #
 # Run         the word that starts a program, or - for a library. This is the
 #             whole library/program distinction.
