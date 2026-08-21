@@ -3,7 +3,7 @@
 ## Step 1
 This lesson comes from a package, not from BasicForth itself. Load it:
 
-    require greeting.fs
+    require greeting/greeting.fs
 
 ## Step 2
 Now say hello:
