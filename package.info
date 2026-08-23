@@ -8,7 +8,7 @@ Entry:       src/greeting.fs
 Run:         -
 Uses:        -
 Author:      Brandon Blodget
-Homepage:    https://github.com/bblodget/Greeting
+Homepage:    https://github.com/bblodget/basicforth-greeting
 Description: say hello -- a worked example of a BasicForth package
 
 # Package     the name. The authority for it -- NOT the directory this was
@@ -18,11 +18,11 @@ Description: say hello -- a worked example of a BasicForth package
 # Entry       the one .fs exposed in lib/. The intent is that anything else
 #             under src/ stays private to this repo, found beside the entry
 #             file, so two packages can both ship a util.fs.
-#             NOT IMPLEMENTED YET: `require` searches the current directory and
-#             BASICFORTH_PATH, and has no rule for "beside the file doing the
-#             requiring", so an installed multi-file package cannot find its own
-#             siblings. One file works; several do not. See the include-relative
-#             item in BasicForth's TODO.
+#             `require` looks beside the file doing the requiring FIRST, so an
+#             installed multi-file package finds its own siblings from any
+#             working directory. Shipped 2026-08-20. It resolves against the
+#             path a file was REACHED BY, so a package must be linked into
+#             lib/ as a DIRECTORY, not as individual files.
 #
 # Run         the word that starts a program, or - for a library. This is the
 #             whole library/program distinction.
