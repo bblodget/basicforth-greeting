@@ -2,55 +2,64 @@
 
 A tiny BasicForth package, written to show the shape of one.
 
-    require greeting.fs
+    require greeting/greeting.fs
     greet
 
 ## Layout
 
     package.info                 identity and layout -- read as data, never run
-    src/greeting.fs              the entry file; the only one exposed on install
+    src/greeting.fs              the entry file, named by `Entry:` in package.info
     docs/Packages/lang-ref.md    a reference page
-    docs/Tutorial/tutorial.md    a lesson
+    docs/Tutorials/tutorial.md   a lesson
     README.md                    this
 
-`package.info` names the package. Everything else follows from it: the entry
-file is the one exposed in `lib/`, and every page under `docs/` installs into
+`package.info` names the package. Everything else follows from it: `src/` is
+linked into `lib/` under that name, and every page under `docs/` installs into
 the matching directory with the package name prefixed.
 
 ## Installing
 
-There is no `install` word yet, so by hand — into `~/.basicforth`, or wherever
-`$BASICFORTH_PACKAGES` points.
+From a BasicForth prompt, give `pkg-install` the path to this checkout. It
+needs a BasicForth newer than v0.17.0, the first to carry `pkg.fs`:
 
-Nothing creates that directory for you: `make install` deliberately does not,
-since it may run as root and this tree is yours. So make it first, or the
-symlinks below fail with *No such file or directory*:
+    require pkg.fs
+    pkg-install ~/Dev/Greeting
 
-    mkdir -p ~/.basicforth/lib ~/.basicforth/docs/Packages ~/.basicforth/docs/Tutorial
+It reads `package.info`, shows every link it is about to make, and asks before
+making any:
 
-Run the rest **from the root of this repository**. The `$PWD` in each line is
-what makes the link absolute, and `ln -s` does not check that its target
-exists — stand somewhere else and you get three dangling links, an exit status
-of 0, and an install that silently does nothing:
+    Installing greeting from /home/you/Dev/Greeting:
+      lib     -> /home/you/.basicforth/lib/greeting
+      page    -> help greeting::lang-ref
+      lesson  -> tutorial greeting::tutorial
+    Install? (y/n)
 
-    ln -s "$PWD/src/greeting.fs"              ~/.basicforth/lib/greeting.fs
-    ln -s "$PWD/docs/Packages/lang-ref.md"    ~/.basicforth/docs/Packages/greeting::lang-ref.md
-    ln -s "$PWD/docs/Tutorial/tutorial.md"    ~/.basicforth/docs/Tutorial/greeting::tutorial.md
+Nothing is copied. Each entry is a symlink into this checkout, so an edit here
+is live in the installed package. The links go under `~/.basicforth`, or
+wherever `$BASICFORTH_PACKAGES` points, and each is recorded in the file
+`installed` there.
 
-Check they point at something — `ls -L` follows the link and fails if it does
-not resolve, where a plain `ls` shows a broken link as though it were fine:
-
-    ls -L ~/.basicforth/lib/greeting.fs
+**The first package on a machine needs BasicForth restarted afterwards.**
+`pkg-install` creates the package directory when it is missing, but that
+directory joins the search paths at startup. The install says so when it
+applies.
 
 Then, from any directory:
 
-    require greeting.fs         \ loads it
-    greet                       \ runs it
-    help greet                  \ its reference entry
-    help greeting::lang-ref     \ the page itself
-    tutorial greeting::tutorial \ its lesson
+    require greeting/greeting.fs   \ loads it
+    greet                          \ runs it
+    help greet                     \ its reference entry
+    help greeting::lang-ref        \ the page itself
+    tutorial greeting::tutorial    \ its lesson
 
-`help packages` covers the package directory, `help environment` the variables.
+To take it out again:
+
+    pkg-remove greeting
+
+That removes the links and the record of them. This checkout is not touched.
+
+`help pkg-install` covers both words, `help packages` the package directory,
+and `help environment` the variables.
 
 ## Why the names look like that
 
@@ -60,15 +69,11 @@ entry file, the installed `lib/` name and both documentation prefixes are all
 `greet` — because `help` finds a word by its `## greet ( -- )` heading rather
 than by any filename.
 
-**One `.fs` file, for now, and that is a limitation rather than a style.** Only
-the entry file is exposed in `lib/`, so the intent is that anything else under
-`src/` stays private to the package and is found beside the entry file. **That
-does not work yet.** BasicForth resolves `require` against the current directory
-and then `BASICFORTH_PATH`, with no rule for "beside the file doing the
-requiring", so an installed multi-file package fails with `cannot open
-util.fs` — and once that rule exists it will also have to read through the
-symlink in `lib/` to find the package's own directory. Until then, a package
-that is one file works and a package that is several does not.
+**`src/` is linked as one directory, `lib/greeting`.** That is why the name you
+type is `greeting/greeting.fs`: the directory is the package's scope, so two
+packages can each ship a `util.fs` without either shadowing the other. A
+`require` inside a package looks beside the requiring file before anywhere
+else, so a package can be several files. This one happens to be one.
 
 **`greeting::lang-ref` is a namespace, spelled into the filename.** Two packages
 can both ship a page called `lang-ref` and neither shadows the other, with no
