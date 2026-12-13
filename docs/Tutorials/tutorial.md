@@ -1,5 +1,10 @@
 # Greeting — Your First Installed Package
 
+A three-step tour of a package: load its library, run its one word, and read
+its help. About a minute.
+
+Type `next` to begin, `back` to re-read a step, and `end-tutorial` to stop.
+
 ## Step 1
 This lesson comes from a package, not from BasicForth itself. Load it:
 
