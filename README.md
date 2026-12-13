@@ -85,4 +85,5 @@ in this repository.
 
 ## Licence
 
-Not chosen yet — add one before publishing. BasicForth itself is GPL v2.
+GNU General Public License, version 2 only ([LICENSE](LICENSE)), the same as
+BasicForth.
