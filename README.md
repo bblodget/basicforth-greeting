@@ -4,6 +4,12 @@ A tiny BasicForth package, written to show the shape of one.
 
     require greeting/greeting.fs
     greet
+    greet-to Ada
+    3 greetings
+    wave
+    farewell
+
+Version 0.2 added every word after `greet`.
 
 ## Layout
 

@@ -3,7 +3,7 @@
 # Key: value, one per line; # begins a comment.
 
 Package:     greeting
-Version:     0.1
+Version:     0.2
 Entry:       src/greeting.fs
 Run:         -
 Requires:    -

@@ -1,7 +1,7 @@
 # Greeting — Your First Installed Package
 
-A three-step tour of a package: load its library, run its one word, and read
-its help. About a minute.
+A short tour of a package: load its library, run its words, and read its
+help. About two minutes.
 
 Type `next` to begin, `back` to re-read a step, and `end-tutorial` to stop.
 
@@ -16,9 +16,26 @@ Now say hello:
     greet
 
 ## Step 3
+A word can read what follows it on the line. Greet someone by name:
+
+    greet-to Ada
+
+## Step 4
+And a word can take a number from the stack. Say hello three times, then
+wave:
+
+    3 greetings
+    wave
+
+## Step 5
 The package documents itself the same way the core does. Try:
 
-    help greet
+    help greet-to
+
+## Step 6
+Say goodbye:
+
+    farewell
 
 Everything you just used — the library, this lesson, and that help entry —
 came from one directory you can read end to end.

@@ -12,3 +12,15 @@
 \     needs-cmd cowsay        install cowsay
 
 : greet ( -- )  ." hello from the greeting package" cr ;
+
+\ Since 0.2: three more ways to be polite.
+
+: greet-to ( "name" -- )                    \ greet-to Ada
+    parse-word  dup 0= if  2drop s" whoever you are"  then
+    ." hello, " type cr ;
+
+: greetings ( n -- )  0 ?do  greet  loop ;  \ n of them; none for 0
+
+: wave ( -- )  ." \o/" cr ;
+
+: farewell ( -- )  ." goodbye from the greeting package" cr ;
