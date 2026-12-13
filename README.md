@@ -20,7 +20,7 @@ the matching directory with the package name prefixed.
 ## Installing
 
 From a BasicForth prompt, give `pkg-install` the path to this checkout. It
-needs a BasicForth newer than v0.17.0, the first to carry `pkg.fs`:
+needs BasicForth v0.18.0 or newer, the first to carry `pkg.fs`:
 
     require pkg.fs
     pkg-install ~/Dev/Greeting
