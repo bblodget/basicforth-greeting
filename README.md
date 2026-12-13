@@ -58,8 +58,10 @@ To take it out again:
 
 That removes the links and the record of them. This checkout is not touched.
 
-`help pkg-install` covers both words, `help packages` the package directory,
-and `help environment` the variables.
+`packages` lists what is installed, and `packages greeting` shows this one.
+`help pkg-install` covers the words, `help package-root` the package
+directory, and `help environment` the variables. Those last two names are as
+of BasicForth v0.19.0.
 
 ## Why the names look like that
 
