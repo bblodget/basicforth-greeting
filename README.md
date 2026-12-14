@@ -25,14 +25,28 @@ the matching directory with the package name prefixed.
 
 ## Installing
 
-From a BasicForth prompt, give `pkg-install` the path to this checkout. It
-needs BasicForth v0.18.0 or newer, the first to carry `pkg.fs`:
+By name, from a shell, with BasicForth v0.22.0 or newer:
+
+    chip add-source brandon https://github.com/bblodget/basicforth-packages
+    chip install greeting
+
+`chip add-source` asks before it trusts that list, and is needed once.
+`chip install` clones this repository at the commit the list pins, shows every
+link it is about to make, and asks before making any. `chip remove greeting`
+takes it out again.
+
+### From a checkout
+
+To work on the package, install your own checkout of it instead:
+
+    chip install ~/Dev/Greeting
+
+or, from a BasicForth prompt, in v0.18.0 or newer:
 
     require pkg.fs
     pkg-install ~/Dev/Greeting
 
-It reads `package.info`, shows every link it is about to make, and asks before
-making any:
+Either reads `package.info`, shows the links and asks:
 
     Installing greeting from /home/you/Dev/Greeting:
       lib     -> /home/you/.basicforth/lib/greeting
@@ -58,7 +72,7 @@ Then, from any directory:
     help greeting::lang-ref        \ the page itself
     tutorial greeting::tutorial    \ its lesson
 
-To take it out again:
+To take it out again, `chip remove greeting` or:
 
     pkg-remove greeting
 
